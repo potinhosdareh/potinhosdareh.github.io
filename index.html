@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#4a2a1f">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icone-loja-192.png"><link rel="icon" href="icone-loja-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Potinhos da Reh · Doceria</title>
-<meta name="description" content="Açaí, sorvetes, bolos no pote, copos da felicidade e pudim. Monte seu pedido e envie direto pelo WhatsApp.">
+<meta name="description" content="Açaí, sorvetes, bolos no pote, copos da felicidade e pudim. Monte seu pedido e pague com Pix ou cartão.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Potinhos da Reh · Doceria">
-<meta property="og:description" content="Açaí, sorvetes, bolos no pote, copos da felicidade e pudim. Monte seu pedido e envie direto pelo WhatsApp.">
+<meta property="og:description" content="Açaí, sorvetes, bolos no pote, copos da felicidade e pudim. Monte seu pedido e pague com Pix ou cartão.">
 <meta property="og:url" content="https://www.potinhosdareh.com.br/">
 <meta property="og:image" content="https://www.potinhosdareh.com.br/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
@@ -153,25 +153,151 @@ textarea{min-height:70px;resize:vertical}
 .add.ok{background:var(--green)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 10px}
 #nav{min-height:59px}#menu:empty{min-height:100vh}
+/* ===== Visual novo: só aparência ===== */
+@font-face{font-family:Titulo;src:url(fontes/titulo.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/texto.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--cacau:#34180f;--acai:#5a1f57;--morango:#cf1f3e;--doce:#b8690f;--ninho:#fbe9b9;--linha:#ece5e1;--choc:#34180f;--ink:#241410;--muted:#6f5d56;--cream:#f7f2ef;--cream2:#fff;--berry:#cf1f3e;--c:var(--cacau)}
+button{font-family:inherit}
+body{font-family:Texto,system-ui,sans-serif;background:#fff;font-size:16px;line-height:1.45}
+h1,h2,.info h3,.opt h3,.topo b,.panel h2{font-family:Titulo,Texto,sans-serif;font-style:normal;text-wrap:balance}
+:focus-visible{outline:3px solid var(--morango);outline-offset:2px}
+.mchips,header .chips,header>.soc,.promo,header .hero,header .logo,header .tag{display:none!important}
+/* barra do topo */
+.topo{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linha);display:flex;align-items:center;gap:12px;padding:8px 16px;height:64px}
+.topo img{width:46px;height:46px;border-radius:50%}
+.topo b{font-size:1.15rem;font-weight:750;letter-spacing:-.01em;color:var(--cacau);flex:1}
+.topo a{display:grid;place-items:center;width:44px;height:44px;color:var(--cacau);border-radius:50%}.topo a svg{width:22px;height:22px}
+.topo a:hover{background:var(--cream)}
+/* abertura */
+header{background:#35170c!important;text-shadow:none!important;text-align:left!important;display:block!important;aspect-ratio:auto!important;min-height:0!important;padding:0!important;color:#fff;isolation:isolate}
+.abre{padding:30px 20px 0;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+header h1{font-size:clamp(2.15rem,9.4vw,2.7rem)!important;line-height:1.02;font-weight:780;letter-spacing:-.022em;margin:0!important;max-width:11.5em}
+.abre p{margin-top:14px;color:#f1ddd2;font-size:1.05rem;max-width:32em}
+.abre .ir{display:inline-block;margin-top:20px;background:var(--ninho);color:var(--cacau);font-weight:750;text-decoration:none;padding:14px 22px;border-radius:12px}
+.abre .ir:hover{background:#fff}
+.foto{height:74vw;max-height:420px;margin-top:-34px;background:url(fotos/62869f7c88.jpg) center bottom/cover;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+/* camadas do pote: a assinatura do site */
+.camadas{display:block;width:100%;height:34px;margin-top:-34px;position:relative;z-index:3}
+/* vantagens */
+.vant{display:grid;gap:0;padding:6px 20px 4px;max-width:1200px;margin:0 auto;list-style:none}
+.vant li{padding:13px 0;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.vant b{white-space:nowrap;font-weight:700;color:var(--cacau)}.vant span{color:var(--muted);font-size:.93rem;text-align:right}
+.fechado{border:0;background:#fdeef0;color:#8f1029;border-radius:12px;text-align:left;margin:14px 16px 0;padding:14px 16px;max-width:none;font-size:1rem}.fechado small{color:#6d2a35;font-size:.92rem}
+@media(max-width:899px){.vant span{font-size:.88rem;white-space:nowrap}.vant li{gap:10px}}
+/* categorias */
+nav{top:64px;margin:0;border-radius:0;padding:0 8px;gap:0;border-bottom:1px solid var(--linha);background:#fff}
+nav a,nav a.on{background:none;border-radius:0;padding:17px 12px 14px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+nav a.on{color:var(--cacau);border-color:var(--morango)}
+main{max-width:1200px;padding:0 20px}
+main h2{font-size:1.75rem;font-weight:780;letter-spacing:-.025em;color:var(--c);margin:38px 0 6px;scroll-margin-top:126px}
+/* produto: linha com foto à direita */
+.card{background:none;box-shadow:none;border-radius:0;padding:18px 0;margin:0;border-bottom:1px solid var(--linha);flex-direction:row-reverse;align-items:flex-start;gap:16px}
+.card img,.card .ph{width:118px;height:118px;border-radius:16px}
+.info{min-height:118px;display:flex;flex-direction:column}
+.info h3{font-size:1.1rem;font-weight:680;letter-spacing:-.01em;line-height:1.2}
+.info p{font-size:.93rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{margin-top:auto;padding-top:10px}
+.price{font-size:1.1rem;font-weight:750;color:var(--ink)}
+.ifd{color:var(--muted)}.ifd s{color:var(--muted)}
+.add{background:#fff;color:var(--c);border:1.5px solid var(--c);border-radius:10px;padding:9px 14px;min-height:42px;transition:background .15s,color .15s}
+.add:hover{background:var(--c);color:#fff}.add.ok{background:var(--c);color:#fff}
+/* destaques: foto grande */
+.dest{display:grid;gap:14px;margin:12px 0 4px}
+.dest .card{flex-direction:column;border:0;padding:0;gap:0;background:var(--c);border-radius:20px;overflow:hidden;align-items:stretch}
+.dest .card img{width:100%;height:210px;border-radius:0}
+.dest .info{padding:16px 18px 18px;min-height:0}
+.dest h3,.dest .price{color:#fff}.dest h3{font-size:1.35rem}.dest .info p,.dest .ifd,.dest .ifd s{color:#f0dbe6}.dest .price{font-size:1.35rem}
+.dest .add{background:var(--ninho);border-color:var(--ninho);color:var(--cacau)}.dest .add:hover{background:#fff;color:var(--cacau)}
+.dest .row{padding-top:14px}
+.note{background:var(--cream);border-radius:12px;margin:34px 20px 0!important}
+footer{padding-top:34px}
+.bar{background:var(--morango);border-radius:14px;color:#fff;font-weight:650}
+.panel{border-radius:20px 20px 0 0}
+.send,.ft .go{border-radius:12px}
+@media(min-width:900px){
+ :root{--lado:max(32px,calc((100vw - 1440px)/2))}
+ .topo{padding:8px var(--lado);height:72px}.topo img{width:54px;height:54px}.topo b{font-size:1.35rem}
+ /* a foto larga já tem o centro livre: o texto fica entre os doces */
+ header{height:clamp(440px,31vw,820px);display:grid!important;place-items:center;overflow:hidden}
+ .foto{position:absolute;inset:0;margin:0;width:100%;height:100%;max-height:none;background:url(fotos/39de86f624.jpg) center 40%/cover;-webkit-mask-image:none;mask-image:none}
+ .foto:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 72% at 50% 46%,#35170ce6,#35170c00)}
+ .abre{padding:0 0 34px;text-align:center;width:min(41vw,660px);max-width:none}
+ header h1{font-size:clamp(2.5rem,3.5vw,4rem)!important;max-width:none}
+ .abre p{font-size:clamp(1rem,1.15vw,1.25rem);margin:16px auto 0;max-width:25em;color:#fbeee6}
+ .abre .ir{padding:16px 28px;font-size:1.08rem;margin-top:24px}
+ .camadas{height:46px;position:absolute;left:0;bottom:-1px;margin:0}
+ .vant{grid-template-columns:repeat(3,1fr);gap:0;padding:26px var(--lado);max-width:none}
+ .vant li{display:block;border:0;padding:4px 0;text-align:center}.vant li+li{border-left:1px solid var(--linha)}
+ .vant b{display:block;font-size:1.15rem}.vant span{text-align:center;font-size:1rem}
+ .fechado{margin:22px var(--lado) 0;text-align:center}
+ nav{top:72px;padding:0 calc(var(--lado) - 14px);justify-content:center;border-top:1px solid var(--linha)}
+ nav a,nav a.on{padding:19px 16px 16px;font-size:1.05rem}
+ main{max-width:none;padding:0 var(--lado);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+ main h2,.dest{grid-column:1/-1}
+ main h2{font-size:2.3rem;margin:44px 0 -10px;scroll-margin-top:120px}
+ /* produto vira vitrine: foto grande em cima */
+ .card{flex-direction:column;align-items:stretch;border:0;padding:0;gap:14px}
+ .card img,.card .ph{width:100%;height:auto;aspect-ratio:1/1;border-radius:18px}
+ .card:not(.dest .card) .info{flex:1;min-height:0}
+ /* algumas fotos têm os cantos brancos gravados: corta uma beirada */
+ .card img{clip-path:inset(4.6% round 16px);transform:scale(1.101)}.dest .card img{clip-path:inset(4.6%)}.dest .info{position:relative;background:var(--c)}
+ .info h3{font-size:1.2rem}.info p{font-size:.98rem;margin-top:5px}
+ .row{padding-top:14px;align-items:flex-end}.price{font-size:1.25rem}.add{padding:11px 18px}
+ .dest{grid-template-columns:1fr 1fr;gap:28px;margin:12px 0 0}
+ .dest .card{flex-direction:row;gap:0}
+ .dest .card img{width:46%;height:auto;aspect-ratio:auto;min-height:300px;border-radius:0}
+ .dest .info{padding:30px;min-height:0}.dest h3{font-size:1.8rem}.dest .info p{font-size:1.05rem;-webkit-line-clamp:5}.dest .price{font-size:1.7rem}
+ .bar:not(.show){transform:translateY(260%)}
+ .bar{left:auto;right:32px;bottom:28px;width:360px}
+ .note{max-width:none!important;margin:56px var(--lado) 0!important;text-align:center;padding:18px;font-size:1rem}
+ .sheet{align-items:stretch;justify-content:flex-end}.sheet .panel{max-width:480px;max-height:none;border-radius:0}
+ .sheet.opt,.sheet.ok{align-items:center;justify-content:center}.sheet.opt .panel,.sheet.ok .panel{border-radius:20px;max-width:560px;max-height:88vh}
+}
+@media(min-width:900px){.price{white-space:nowrap}}
+@media(min-width:900px) and (max-width:1179px){.dest .card{flex-direction:column}.dest .card img{width:100%;height:260px;min-height:0}.dest .info{padding:22px 24px 24px;flex:1}}
+@media(min-width:1180px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1600px){.foto{background-image:url(fotos/banner-largo.jpg)}header h1{font-size:clamp(3.5rem,3.3vw,5.2rem)!important}.abre{width:38vw;max-width:none}.abre p{font-size:clamp(1.2rem,1.1vw,1.6rem)}}
+/* painel dela: direto aos produtos */
+body.admin header,body.admin .vant{display:none!important}.ed{white-space:nowrap}body.admin .row{flex-wrap:wrap}
+body.admin .topo{position:static}body.admin nav{top:64px}@media(max-width:600px){body.admin nav{top:118px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== animações ===== */
+.camadas{width:200%!important}.camadas g{animation:mar linear infinite}.camadas g:nth-child(1){animation-duration:34s}.camadas g:nth-child(2){animation-duration:26s;animation-direction:reverse}.camadas g:nth-child(3){animation-duration:19s}.camadas g:nth-child(4){animation-duration:40s;animation-direction:reverse}
+@keyframes mar{to{transform:translateX(-1440px)}}
+.voa{position:fixed;z-index:60;border-radius:16px;object-fit:cover;pointer-events:none;box-shadow:0 8px 24px #34180f40}
+.bar{overflow:hidden}.bar:after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--f,0%);background:var(--ninho);transition:width .8s cubic-bezier(.2,.8,.2,1)}.bar.gratis:after{background:#7fe0a5}
+#trilho{height:12px;border-radius:8px;background:#f1e9e4;overflow:hidden;margin-top:16px;position:relative}#trilho i{display:block;height:100%;width:0;border-radius:8px;background:var(--morango);transition:width .8s cubic-bezier(.2,.8,.2,1),background .4s}#trilho.ok i{background:#1c8a4b}#trilho:after{content:"";position:absolute;left:62.5%;top:0;bottom:0;width:2px;background:#fff}
+.sheet.open{animation:veu .25s}.sheet.open .panel{animation:sobe .4s cubic-bezier(.2,.9,.25,1)}@keyframes veu{from{background-color:transparent}}@keyframes sobe{from{transform:translateY(60%)}}
+@media(min-width:900px){.sheet.open:not(.opt,.ok) .panel{animation-name:lado}@keyframes lado{from{transform:translateX(100%)}}.sheet.opt.open .panel,.sheet.ok.open .panel{animation:abre .28s cubic-bezier(.2,.9,.25,1)}@keyframes abre{from{transform:translateY(24px) scale(.97);opacity:0}}}
+#monta{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin:14px -18px 0;padding:8px 18px;background:var(--ninho)}#monta svg{height:124px;width:96px;overflow:visible}#monta b{font-family:Titulo,Texto,sans-serif;font-size:1.2rem;color:var(--cacau)}#monta span{display:block;font-size:.93rem;line-height:1.35;color:#5b4338;margin-top:3px}#monta+.gh{margin-top:0}
+.cai{animation:cai .5s cubic-bezier(.35,1.45,.5,1)}@keyframes cai{from{transform:translateY(-46px);opacity:0}}
+.potinho{width:112px;height:130px;overflow:visible;display:block;margin:10px auto 4px}.potinho .cam{transform-box:fill-box;transform-origin:bottom}.potinho.esp .mor{opacity:0}.potinho.esp .cam{animation:enche 3.6s infinite both}.potinho.esp .cam:nth-child(2){animation-name:enche2}.potinho.esp .cam:nth-child(3){animation-name:enche3}.potinho.esp .cam:nth-child(4){animation-name:enche4}
+@keyframes enche{0%{transform:scaleY(0)}14%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}@keyframes enche2{0%,14%{transform:scaleY(0)}30%,92%{transform:none;opacity:1}100%{opacity:0}}@keyframes enche3{0%,30%{transform:scaleY(0)}46%,92%{transform:none;opacity:1}100%{opacity:0}}@keyframes enche4{0%,46%{transform:scaleY(0)}62%,92%{transform:none;opacity:1}100%{opacity:0}}
+.potinho.ok .mor{animation:cai .6s cubic-bezier(.35,1.6,.5,1)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+.add,.ifd{white-space:nowrap}.add.ok{padding-left:10px;padding-right:10px;font-size:.88rem}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs></svg>
+<div class="topo"><img src="fotos/b41c729622.jpg" alt=""><b>Potinhos da Reh</b><a aria-label="Instagram" href="https://www.instagram.com/potinhosdareh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a aria-label="WhatsApp" href="https://wa.me/5521993881851" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4.2 4.5 4.8l1.2-1.2 2 1-.6 1.6c-3.6.4-7.6-3.4-7.4-7.2l1.6-.6 1 2z" fill="currentColor" stroke="none"/></svg></a></div>
 <header>
   <img class="hero" src="fotos/39de86f624.jpg" alt="" loading="lazy">
   <img class="logo" src="fotos/b41c729622.jpg" alt="Logo Potinhos da Reh">
-  <h1>Potinhos da Reh</h1>
+  <div class="abre"><h1>Açaí, bolo no pote e copo da felicidade</h1><p>Doceria de Teresópolis, nota 4,9 no iFood. Aqui no site o mesmo pedido sai mais barato.</p><a class="ir" href="#menu">Ver o cardápio</a></div><div class="foto" role="img" aria-label="Copos de açaí, marmita com frutas, copo da felicidade e pote de brigadeiro"></div>
   <div class="tag">Doceria · açaí, sorvetes e sobremesas</div>
   <div class="soc"><a href="https://www.instagram.com/potinhosdareh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a><a href="https://wa.me/5521993881851" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4.2 4.5 4.8l1.2-1.2 2 1-.6 1.6c-3.6.4-7.6-3.4-7.4-7.2l1.6-.6 1 2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a></div>
   <div class="chips"><span class="chip">💸 Descontos pedindo pelo site</span><span class="chip">⭐ 4,9 no iFood</span><span class="chip">🛵 Entrega</span><span class="chip">📅 Pedidos agendados</span></div>
 
+<svg class="camadas" viewBox="0 0 2880 44" preserveAspectRatio="none" aria-hidden="true"><g><path fill="#5a1f57" d="M0 13q360 -22 720 0t720 0 720 0 720 0V44H0z"/></g><g><path fill="#cf1f3e" d="M0 22q360 18 720 0t720 0 720 0 720 0V44H0z"/></g><g><path fill="#fbe9b9" d="M0 30q360 -14 720 0t720 0 720 0 720 0V44H0z"/></g><g><path fill="#fff" d="M0 38q360 8 720 0t720 0 720 0 720 0V44H0z"/></g></svg>
 </header>
 <div class="mchips"><span class="chip">💸 Descontos pedindo pelo site</span><span class="chip">⭐ 4,9 no iFood</span><span class="chip">🛵 Entrega</span><span class="chip">📅 Pedidos agendados</span><div class="soc m"><a href="https://www.instagram.com/potinhosdareh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a><a href="https://wa.me/5521993881851" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4.2 4.5 4.8l1.2-1.2 2 1-.6 1.6c-3.6.4-7.6-3.4-7.4-7.2l1.6-.6 1 2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a></div></div>
-<nav id="nav"></nav>
 <div class="fechado" id="fechado" hidden></div>
+<ul class="vant"><li><b>Mais barato que no iFood</b><span>Compare o preço riscado</span></li><li><b>Metade do frete</b><span>Em pedidos acima de R$ 50</span></li><li><b>Frete grátis</b><span>Em pedidos acima de R$ 80</span></li></ul>
 <div class="promo">Pedindo pelo site: descontos no cardápio · metade do frete acima de <span style="white-space:nowrap">R$ 50</span> · frete grátis acima de <span style="white-space:nowrap">R$ 80</span></div>
+<nav id="nav"></nav>
 <main id="menu"></main>
-<div class="note" style="max-width:728px;margin:18px auto 0">💬 Monte seu pedido aqui e ele chega prontinho no nosso WhatsApp. Lá a gente confirma tudo e combina o horário da entrega.</div>
+<div class="note" style="max-width:728px;margin:18px auto 0">💬 Monte seu pedido e pague com Pix ou cartão aqui mesmo. Depois a gente combina o horário da entrega pelo WhatsApp.</div>
 <footer><div class="soc f"><a href="https://www.instagram.com/potinhosdareh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a><a href="https://wa.me/5521993881851" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4.2 4.5 4.8l1.2-1.2 2 1-.6 1.6c-3.6.4-7.6-3.4-7.4-7.2l1.6-.6 1 2z" fill="currentColor" stroke="none"/></svg>WhatsApp</a></div>Potinhos da Reh · Doceria<br>Feito com carinho 🍓<br><a href="privacidade.html" style="display:inline-block;padding:12px 8px;color:var(--choc)">Política de privacidade</a></footer>
 
 <button class="bar" id="bar"><span id="barCount">0 itens</span><b id="barTotal">Ver sacola · R$ 0,00</b></button>
@@ -183,17 +309,25 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 1
     <div id="items"></div>
     <label for="nome">Seu nome</label>
     <input id="nome" placeholder="Ex.: Maria">
+    <div id="pdrCepBox" hidden><label for="pdrCep">CEP</label><input id="pdrCep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Ex.: 25953-000"><small id="pdrCepMsg" role="status" style="display:block;color:var(--muted);margin-top:6px">Com o CEP a gente acha o seu bairro e calcula a entrega.</small></div>
     <label for="end">Endereço de entrega</label>
     <input id="end" placeholder="Rua, número e ponto de referência">
-    <label for="bairro">Bairro</label>
-    <select id="bairro"><option value="">Escolha seu bairro</option></select>
-    <small style="display:block;color:var(--muted);margin-top:6px">A loja confere o endereço antes de confirmar. Se o bairro não for o do endereço, a taxa de entrega é ajustada pelo WhatsApp.</small>
+    <label for="bairro">Escolha seu bairro</label>
+    <select id="bairro"><option value="" disabled hidden selected>Toque para escolher</option></select>
+    <small id="pdrBairroTxt" style="display:block;color:var(--muted);margin-top:6px">A loja confere o endereço antes de confirmar. Se o bairro não for o do endereço, a taxa de entrega é ajustada pelo WhatsApp.</small>
     <label for="quando">Para quando?</label>
     <input id="quando" placeholder="Ex.: hoje às 15h / sábado de manhã">
     <label for="obs">Observações do pedido</label>
     <textarea id="obs" placeholder="Ex.: tocar a campainha, sem talher..."></textarea>
     <label>Pagamento</label>
-    <div class="pixbox"><input type="radio" name="pg" value="Pix" checked hidden><b>Pagamento por Pix</b><small>Depois de enviar o pedido, aparece o QR code e o Pix copia e cola. A entrega sai depois do pagamento.</small></div>
+    <div id="pdrOpcoes" hidden>
+      <div class="pixbox" id="pdrCartao"><b>Pix ou cartão</b><small>Pagamento seguro pela InfinitePay, com confirmação na hora.</small></div>
+      <div id="pdrTelBox" hidden><label for="pdrTel">Seu celular com DDD</label><input id="pdrTel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Ex.: (21) 99999-9999"><small style="display:block;color:var(--muted);margin-top:6px">A InfinitePay manda um código de segurança para esse número antes do pagamento.</small></div>
+      <p id="pdrNaoPagou" hidden style="margin-top:10px;text-align:center"><button type="button" id="pdrNaoPagouBt" style="border:0;background:none;color:var(--choc);text-decoration:underline;font:inherit;font-size:.9rem;padding:8px;cursor:pointer">Não conseguiu pagar? Envie pelo WhatsApp</button></p>
+    </div>
+    <div id="pdrForaMsg" class="pixbox" hidden><b>Seu bairro não está na lista</b><small>Envie o pedido pelo WhatsApp. A loja responde com a taxa de entrega e combina o pagamento com você.</small></div>
+    <div id="pdrArMsg" class="pixbox" hidden><b id="pdrArT"></b><small id="pdrArP"></small><button type="button" class="ed" id="pdrDeNovo" style="margin-top:10px">Tentar de novo</button></div>
+    <div class="pixbox" id="pdrFixo"><input type="radio" name="pg" value="Pix" checked hidden><b>Pagamento por Pix</b><small>Depois de enviar o pedido, aparece o QR code e o Pix copia e cola. A entrega sai depois do pagamento.</small></div>
     <div class="falta" id="falta"></div>
     <div class="sub"><span>Itens</span><span id="sItens">R$ 0,00</span></div>
     <div class="sub"><span>Entrega</span><span id="sFrete">escolha o bairro</span></div>
@@ -419,6 +553,7 @@ function avisoFechado() {
   if (LOJA.fechada) f.innerHTML = `🔴 Estamos fechados no momento${LOJA.avisoFechada ? ": " + esc(LOJA.avisoFechada) : ""}<small>Você pode agendar seu pedido: preencha o campo "Para quando" no carrinho.</small>`;
   const b = $("abLoja"); if (b) { b.textContent = LOJA.fechada ? "🔴 Loja fechada" : "🟢 Loja aberta"; b.classList.toggle("fech", !!LOJA.fechada); }
 }
+const corDe = c => /a[çc]a/i.test(c.cat) || /destaq/i.test(c.cat) ? "var(--acai)" : /bombo|sobrem/i.test(c.cat) ? "var(--morango)" : /bolo/i.test(c.cat) ? "var(--doce)" : "var(--cacau)";
 function build() {
   avisoFechado();
   menu.innerHTML = ""; nav.innerHTML = "";
@@ -427,7 +562,7 @@ function build() {
     const itens = ADMIN ? c.items : c.items.filter(i => !i.oculto);
     if (!itens.length && !ADMIN) return;
     nav.insertAdjacentHTML("beforeend", `<a href="#${slug(c.id)}" class="${primeira ? "on" : ""}">${esc(c.cat)}</a>`); primeira = false;
-    menu.insertAdjacentHTML("beforeend", `<h2 id="${slug(c.id)}">${esc(c.cat)}${ADMIN ? ` <button class="ed sm" data-ecat="${ci}">✎ renomear</button>` : ""}</h2>`);
+    menu.insertAdjacentHTML("beforeend", `<h2 id="${slug(c.id)}" style="--c:${corDe(c)}">${esc(c.cat)}${ADMIN ? ` <button class="ed sm" data-ecat="${ci}">✎ renomear</button>` : ""}</h2>`);
     itens.forEach(it => {
       const img = foto(it.img);
       const pic = img ? `<img src="${img}" alt="${esc(it.n)}" loading="lazy">` : `<div class="ph">${POTE}</div>`;
@@ -435,11 +570,12 @@ function build() {
       const acao = ADMIN
         ? `<span class="admc"><label class="sw" title="Aparece no site"><input type="checkbox" data-vis="${it.id}" ${it.oculto ? "" : "checked"}><i></i></label><button class="ed" data-eit="${it.id}">✎ Editar</button></span>`
         : `<span id="ctl-${it.id}"></span>`;
-      menu.insertAdjacentHTML("beforeend", `<div class="card ${ADMIN && it.oculto ? "desl" : ""}">${pic}<div class="info"><h3>${esc(it.n)}</h3>${it.d ? `<p>${esc(it.d)}</p>` : ""}<div class="row"><span class="pr"><span class="price">${brl(it.p)}</span>${old}</span>${acao}</div></div></div>`);
+      menu.insertAdjacentHTML("beforeend", `<div class="card c${ci - (LOJA.cats[0].id == "teste" ? 1 : 0)} ${ADMIN && it.oculto ? "desl" : ""}" style="--c:${corDe(c)}">${pic}<div class="info"><h3>${esc(it.n)}</h3>${it.d ? `<p>${esc(it.d)}</p>` : ""}<div class="row"><span class="pr"><span class="price">${brl(it.p)}</span>${old}</span>${acao}</div></div></div>`);
     });
     if (ADMIN) menu.insertAdjacentHTML("beforeend", `<button class="ed full" data-novo="${ci}">+ Novo produto em ${esc(c.cat)}</button>`);
   });
   if (ADMIN) menu.insertAdjacentHTML("beforeend", `<button class="ed full" id="novaCat" style="margin-top:20px">+ Nova categoria</button>`);
+  if (!ADMIN) { const cs = [...menu.querySelectorAll(".card.c0")]; if (cs.length) { const d = document.createElement("div"); d.className = "dest"; cs[0].before(d); d.append(...cs); } }
   render();
 }
 
@@ -468,6 +604,7 @@ function render() {
   $("sItens").textContent = brl(t);
   $("sFrete").innerHTML = !F ? "escolha o bairro" : F.regra == "grátis" ? (F.cheio ? `<s>${brl(F.cheio)}</s> ` : "") + "<b style='color:#17693a'>grátis</b>" : F.cobrado == null ? "a combinar" : F.regra == "metade" ? `<s>${brl(F.cheio)}</s> ${brl(F.cobrado)} (metade)` : brl(F.cobrado);
   $("total").textContent = brl(t + ((F && F.cobrado) || 0)) + (F && F.cobrado == null ? " + entrega" : "");
+  animarFrete(t);
   const fa = $("falta");
   if (t > 0 && t <= FRETE_GRATIS_ACIMA) { fa.style.display = "block"; fa.textContent = t <= FRETE_METADE_ACIMA ? `Faltam ${brl(FRETE_METADE_ACIMA - t + 0.01)} para pagar só metade do frete` : `Faltam ${brl(FRETE_GRATIS_ACIMA - t + 0.01)} para ganhar frete grátis`; }
   else if (t > FRETE_GRATIS_ACIMA) { fa.style.display = "block"; fa.textContent = "🎉 Você ganhou frete grátis!"; } else fa.style.display = "none";
@@ -477,6 +614,7 @@ function render() {
   if (!n) $("sheet").classList.remove("open");
 }
 function addLine(it, ch, obs, q, unit) {
+  voar(it);
   const key = it.id + JSON.stringify(ch) + obs, f = cart.find(l => l.key == key);
   if (f) f.q += q; else cart.push({key, id: it.id, nome: it.n, ch, obs, q, unit}); render();
 }
@@ -486,9 +624,86 @@ selB.onchange = render;
 
 // ---------- escolha de complementos ----------
 const opt = $("opt"), op = $("optPanel"); let cur = null;
+// ===== animações: curtas, só quando ajudam, e desligadas para quem reduz movimento no aparelho =====
+const SEM_MOV = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const BOLAS = (n, r, cores, x0, x1, y0, y1, extra = "") => Array.from({length: n}, (_, i) => { const a = (i * .618034) % 1, b = (i * .414214 + .3) % 1; return `<circle cx="${(x0 + a * (x1 - x0)).toFixed(1)}" cy="${(y0 + b * (y1 - y0)).toFixed(1)}" r="${r}" fill="${cores[i % cores.length]}" ${extra}/>`; }).join("");
+const RISCOS = (n, cores, x0, x1, y0, y1) => Array.from({length: n}, (_, i) => { const a = (i * .618034) % 1, b = (i * .414214 + .3) % 1, x = x0 + a * (x1 - x0), y = y0 + b * (y1 - y0); return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="8" height="2.6" rx="1.3" fill="${cores[i % cores.length]}" transform="rotate(${i * 47 % 180} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join("");
+const nao = v => !v || /^(n[ãa]o|sem)\b/i.test(v);
+const corCreme = v => /leite cremoso|doce de leite/i.test(v) ? "#c98a3c" : /ninho/i.test(v) ? "#fff0cd" : "#5b2f1d";
+const corCalda = v => /morango/i.test(v) ? "#d3263f" : /tut/i.test(v) ? "#ef6aae" : /condensado/i.test(v) ? "#fbeac4" : "#4a2413";
+const morango = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-12c11-2 17 5 13 17C10 13 5 18 0 18s-10-5-13-13C-17-7-11-14 0-12z" fill="#cf1f3e"/><path d="M-8-12l8 5 8-5-8-7z" fill="#3f8a3a"/><path d="M-5 0v2M5 0v2M0 7v2" stroke="#ffc9b0" stroke-width="1.6" stroke-linecap="round"/></g>`;
+const banana = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="11" fill="#fbe6a2" stroke="#efcf6d" stroke-width="2"/><path d="M0-3v0M-3 2v0M3 2v0" stroke="#a9772b" stroke-width="2.4" stroke-linecap="round"/></g>`;
+const uva = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="9.5" fill="#a9c84a"/><circle cx="-3" cy="-3" r="2.6" fill="#dcebA0"/></g>`;
+const FRUTA = v => /banana/i.test(v) ? banana : /uva/i.test(v) ? uva : morango;
+function crocante(v, x0, x1, y0, y1, n) {
+  if (/anel/i.test(v)) return BOLAS(n, 4, ["#e2562b", "#f2b705", "#3aa655", "#7a3fb0"], x0, x1, y0, y1).replace(/fill="(#\w+)"/g, 'fill="none" stroke="$1" stroke-width="2.6"');
+  if (/sucrilhos/i.test(v)) return BOLAS(n, 4.6, ["#eba92e", "#d98f1c"], x0, x1, y0, y1);
+  if (/chocobol|power/i.test(v)) return BOLAS(n, 4.6, ["#3d1d10", "#5b2f1d"], x0, x1, y0, y1);
+  if (/granulado/i.test(v)) return RISCOS(n + 6, ["#3d1d10", "#5b2f1d"], x0, x1, y0, y1);
+  if (/p[óo]/i.test(v)) return BOLAS(n * 2, 2.2, ["#fff", "#fff6e2"], x0, x1, y0, y1);
+  if (/oreo/i.test(v)) return BOLAS(n + 8, 3, ["#1f1512", "#3a2a25", "#f5efe6"], x0, x1, y0, y1);
+  if (/ovomaltine/i.test(v)) return BOLAS(n + 8, 2.8, ["#8a5426", "#6d3f1a"], x0, x1, y0, y1);
+  if (/jujuba/i.test(v)) return BOLAS(n, 4.6, ["#cf1f3e", "#3aa655", "#f2b705", "#7a3fb0"], x0, x1, y0, y1);
+  if (/granola/i.test(v)) return BOLAS(n + 6, 3.4, ["#c98f4f", "#8a5a2b", "#e8c88e"], x0, x1, y0, y1);
+  return BOLAS(n + 5, 3.4, ["#d2a05c", "#b98242"], x0, x1, y0, y1);
+}
+const ehAcai = it => /a[çc]a[íi]/i.test(it.n + " " + (it.d || "")) && gruposCliente(it).some(g => /fruta/i.test(g.m || g.n));
+const PECAS = {
+  copo: {base: `<path d="M16 52h88l-12 96a9 9 0 0 1-9 8H37a9 9 0 0 1-9-8z" fill="#5a1f57"/><path d="M22 112h76l-2 14H24z" fill="#6d2d69"/>`,
+    tampa: `<rect x="11" y="48" width="98" height="7" rx="3.5" fill="#ffffffd9" stroke="#d6c9c1"/>`,
+    creme: v => `<path d="M19 78h82l-3 22c-13 8-20-5-31 3s-22-6-31 2-12 1-14-4z" fill="${corCreme(v)}"/>`,
+    calda: v => `<path d="M12 52C18 32 36 26 60 26s42 6 48 26c-3 9-10 7-13 0-4 20-14 17-17 1-4 24-17 22-20 0-3 14-13 13-17-1-3 17-13 15-16 0-3 8-10 7-13 0z" fill="${corCalda(v)}"/>`,
+    fruta: v => { const f = FRUTA(v); return f(38, 28) + f(82, 28) + f(60, 16, 1.1); },
+    croc: v => crocante(v, 24, 96, 32, 47, 13)},
+  marmita: {base: `<rect x="4" y="22" width="112" height="118" rx="16" fill="#fff" stroke="#d6c9c1" stroke-width="2"/><rect x="13" y="31" width="94" height="100" rx="9" fill="#5a1f57"/>`, tampa: "",
+    fruta: v => { const f = FRUTA(v); return [44, 68, 92, 116].map(y => f(26, y, .92)).join(""); },
+    creme: v => `<path d="M40 33c9 8-3 13 5 20s-5 12 2 20-6 12 1 20-5 12 1 20-4 10-1 16h12V33z" fill="${corCreme(v)}"/>`,
+    croc: v => crocante(v, 66, 82, 37, 125, 24),
+    calda: v => `<path d="M88 38l15 9-15 10 15 10-15 10 15 10-15 10 15 10-15 10 15 8" fill="none" stroke="${corCalda(v)}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`}
+};
+let montado = {};
+function montaAcai() {
+  const m = $("monta"); if (!m) return;
+  const P = /marmita/i.test(cur.it.n) ? PECAS.marmita : PECAS.copo, ch = sel().ch, pega = r => (ch.find(c => r.test(c[0])) || [0, []])[1][0] || "";
+  const v = {creme: pega(/^creme/i), calda: pega(/cobertura/i), fruta: pega(/fruta/i), croc: pega(/acompanhamento/i)};
+  if (m.dataset.id != cur.it.id) {
+    m.dataset.id = cur.it.id; montado = {};
+    m.innerHTML = `<svg viewBox="0 0 120 160" aria-hidden="true">${P.base}<g id="mk-creme"></g>${P.tampa}<g id="mk-calda"></g><g id="mk-fruta"></g><g id="mk-croc"></g></svg><div><b>Seu açaí</b><span id="mk-txt"></span></div>`;
+  }
+  Object.keys(v).forEach(k => {
+    if (montado[k] == v[k]) return; montado[k] = v[k];
+    const g = $("mk-" + k); g.classList.remove("cai"); g.innerHTML = nao(v[k]) ? "" : P[k](v[k]);
+    if (g.innerHTML) { void g.getBoundingClientRect(); g.classList.add("cai"); }
+  });
+  const nomes = Object.values(v).filter(x => !nao(x)).map(x => x.replace(/^Cobertura de /i, "Calda de "));
+  $("mk-txt").textContent = nomes.length ? nomes.join(", ") : "Escolha abaixo e veja ele ficando pronto.";
+}
+function voar(it) {
+  if (SEM_MOV) return;
+  const de = $("opt").classList.contains("open") && document.querySelector("#optPanel .hd img") || $("ctl-" + it.id)?.closest(".card")?.querySelector("img"); if (!de) return;
+  const a = de.getBoundingClientRect(), t = Math.min(a.width, a.height, 200), x0 = a.left + (a.width - t) / 2, y0 = Math.max(70, a.top + (a.height - t) / 2);
+  const largo = innerWidth >= 900, x1 = largo ? innerWidth - 340 : 62, y1 = innerHeight - 42;
+  const f = de.cloneNode(); f.className = "voa"; f.removeAttribute("loading"); f.style.cssText = `left:${x0}px;top:${y0}px;width:${t}px;height:${t}px`; document.body.append(f);
+  const dx = x1 - x0 - t / 2, dy = y1 - y0 - t / 2;
+  f.animate([{transform: "none"}, {transform: `translate(${dx * .35}px,${dy * .3 - 50}px) scale(.75)`, offset: .4}, {transform: `translate(${dx}px,${dy}px) scale(.14)`, opacity: .6}], {duration: 700, easing: "cubic-bezier(.4,0,.5,1)"}).onfinish = () => { f.remove(); $("bar").animate([{scale: 1}, {scale: 1.05}, {scale: 1}], {duration: 280}); };
+}
+function animarFrete(t) {
+  const av = $("falta"); let r = $("trilho");
+  if (!r) { r = document.createElement("div"); r.id = "trilho"; r.innerHTML = "<i></i>"; r.setAttribute("aria-hidden", "true"); av.before(r); }
+  const p = Math.min(100, t / FRETE_GRATIS_ACIMA * 100), g = t > FRETE_GRATIS_ACIMA;
+  r.hidden = !t; r.classList.toggle("ok", g); $("bar").classList.toggle("gratis", g);
+  requestAnimationFrame(() => { r.firstChild.style.width = p + "%"; $("bar").style.setProperty("--f", p + "%"); });
+}
+const POTINHO = `<svg class="potinho" viewBox="0 0 130 150" aria-hidden="true"><clipPath id="pcl"><path d="M14 30h102l-13 104a10 10 0 0 1-10 9H37a10 10 0 0 1-10-9z"/></clipPath><g clip-path="url(#pcl)"><rect class="cam" y="112" width="130" height="34" fill="#5a1f57"/><rect class="cam" y="84" width="130" height="29" fill="#fbe9b9"/><rect class="cam" y="58" width="130" height="27" fill="#cf1f3e"/><rect class="cam" y="36" width="130" height="23" fill="#5b2f1d"/></g><path d="M14 30h102l-13 104a10 10 0 0 1-10 9H37a10 10 0 0 1-10-9z" fill="none" stroke="#c9bab2" stroke-width="3"/><rect x="8" y="24" width="114" height="9" rx="4.5" fill="#e4dad4"/><g class="mor">${morango(65, 8, 1.35)}</g></svg>`;
+function pdrIcone(i) {
+  const e = $("pdrIc"); if (e.dataset.i == i) return; e.dataset.i = i;
+  if (i == "⏳") { e.innerHTML = POTINHO; e.firstChild.classList.add("esp"); }
+  else if (i == "✅") { e.innerHTML = POTINHO; e.firstChild.classList.add("ok"); }
+  else e.textContent = i;
+}
 function openOpt(it) {
   const gs = gruposCliente(it); cur = {it, gs, q: 1};
-  let h = `<div class="hd">${foto(it.img) ? `<img src="${foto(it.img)}" alt="">` : ""}</div><div class="bd"><button class="close" data-x>×</button><h3>${esc(it.n)}</h3>${it.d ? `<p class="ds">${esc(it.d)}</p>` : ""}<p class="price" style="margin-top:8px">${brl(it.p)}</p>`;
+  let h = `<div class="hd">${foto(it.img) ? `<img src="${foto(it.img)}" alt="">` : ""}</div><div class="bd"><button class="close" data-x>×</button><h3>${esc(it.n)}</h3>${it.d ? `<p class="ds">${esc(it.d)}</p>` : ""}<p class="price" style="margin-top:8px">${brl(it.p)}</p>${ehAcai(it) ? '<div id="monta"></div>' : ""}`;
   gs.forEach((g, gi) => {
     const mx = Math.max(1, g.max), mn = Math.min(g.min, opsOn(g).length);
     h += `<div class="gh"><div><b>${esc(g.n)}</b><small>${mx == 1 ? "Escolha 1 opção" : `Escolha até ${mx} opções`}</small></div>${mn > 0 ? `<span class="req" id="rq-${gi}">Obrigatório</span>` : ""}</div>`;
@@ -507,7 +722,7 @@ function upd() {
     if (mx > 1) op.querySelectorAll(`input[data-g="${gi}"]`).forEach(i => { i.disabled = !i.checked && c >= mx; i.parentNode.classList.toggle("off", i.disabled); }); });
   cur.unit = cur.it.p + ex;
   const go = $("go"); go.disabled = !ok; go.textContent = ok ? `Adicionar · ${brl(cur.unit * cur.q)}` : "Escolha as opções obrigatórias";
-  $("oq").textContent = cur.q;
+  $("oq").textContent = cur.q; montaAcai();
 }
 op.addEventListener("change", upd);
 op.addEventListener("click", e => {
@@ -527,12 +742,250 @@ $("bar").onclick = () => $("sheet").classList.add("open");
 $("close").onclick = () => $("sheet").classList.remove("open");
 $("sheet").onclick = e => { if (e.target.id == "sheet") e.target.classList.remove("open"); };
 
+// ===== INÍCIO: pagamento online (InfinitePay) =====
+const PDR_TESTE = location.hostname.endsWith(".workers.dev") || ["localhost", "127.0.0.1"].includes(location.hostname);
+const PDR_API = PDR_TESTE ? location.origin : "https://potinhos-pagamentos.potinhosdareh.workers.dev";
+const PDR_LIGADO = PDR_API.startsWith("http");
+let pdrForaDoAr = false, pdrVoltou = false;
+const pdrFora = () => PDR_LIGADO && $("bairro").value == "outro";
+const pdrOnline = () => PDR_LIGADO && !pdrFora() && !pdrForaDoAr;
+const pdrLer = () => { try { const x = JSON.parse(localStorage.getItem("pdr_pagamento") || "null"); return x && Date.now() - x.em < 24 * 36e5 ? x : null; } catch (e) { return null; } };
+const pdrGuardar = x => { try { x ? localStorage.setItem("pdr_pagamento", JSON.stringify(x)) : localStorage.removeItem("pdr_pagamento"); } catch (e) {} };
+const pdrReais = c => brl(c / 100);
+let pdrTentativa = null, pdrOcupado = false, pdrCep = null, pdrCepVez = 0;
+const PDR_BTESTE = "Teste (sem entrega)";
+const pdrFone = () => $("pdrTel").value.replace(/\D/g, "").replace(/^55(?=\d{11}$)/, "");
+const pdrFoneBonito = d => d.length > 7 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+const pdrDigitos = () => $("pdrCep").value.replace(/\D/g, "");
+const pdrDica = (t, cor) => { $("pdrCepMsg").textContent = t; $("pdrCepMsg").style.color = cor || "var(--muted)"; };
+// O CEP escolhe o bairro. Trocar por um de frete maior ou igual pode; por um mais barato, não.
+async function pdrBuscarCep(manterBairro) {
+  const c = pdrDigitos(), vez = ++pdrCepVez; pdrCep = null;
+  [...selB.options].forEach(o => o.disabled = !o.value);
+  if (c.length != 8) return pdrDica("Com o CEP a gente acha o seu bairro e calcula a entrega.");
+  pdrDica("Procurando o bairro…");
+  let d; try { const r = await fetch(PDR_API + "/cep/" + c); d = r.ok ? await r.json() : {situacao: "indisponivel"}; } catch (e) { d = {situacao: "indisponivel"}; }
+  if (vez != pdrCepVez) return; pdrCep = d;
+  if (d.rua && !$("end").value.trim()) $("end").value = d.rua + ", nº ";
+  if (d.situacao == "certo") {
+    [...selB.options].forEach(o => o.disabled = !o.value || FRETE[o.value] < FRETE[d.bairro] && o.value != PDR_BTESTE);
+    if (!manterBairro || !selB.value || selB.selectedOptions[0].disabled) selB.value = d.bairro;
+    pdrDica(`✓ Bairro encontrado pelo CEP: ${d.bairro}. Confira o número da casa.`, "#17693a");
+  } else if (d.situacao == "conferir") { if (!manterBairro) selB.value = ""; pdrDica(`CEP certo, mas ${d.oficial ? `"${d.oficial}" não está na nossa lista` : "ele não informa o bairro"}. Escolha o bairro mais perto, logo abaixo.`, "#8a5a00"); }
+  else if (d.situacao == "inexistente") pdrDica("Não encontrei esse CEP. Confira os números.", "#b3261e");
+  else if (d.situacao == "fora") pdrDica(`Esse CEP é de ${d.cidade}. A entrega é só em Teresópolis.`, "#b3261e");
+  else pdrDica("Não consegui consultar o CEP agora. Escolha o bairro abaixo.", "#8a5a00");
+  render(); pdrBairro();
+}
+// Bairro fora da lista: o pagamento online sai de cena sozinho, sem mensagem de erro.
+function pdrBairro() {
+  $("err").style.display = "none"; pdrEscolha();
+}
+function pdrAviso(titulo, texto) { pdrForaDoAr = true; pdrOcupado = false; $("pdrArT").textContent = titulo; $("pdrArP").textContent = texto; pdrEscolha(); }
+const pdrCaiu = () => pdrAviso("O pagamento pelo site está fora do ar", "Você pode tentar de novo ou enviar o pedido e pagar com Pix pelo WhatsApp.");
+function pdrEscolha() {
+  if (!PDR_LIGADO) return;
+  const on = pdrOnline(), s = $("send");
+  $("pdrOpcoes").hidden = !on; $("pdrTelBox").hidden = !on; $("pdrForaMsg").hidden = !pdrFora(); $("pdrArMsg").hidden = on || pdrFora(); $("pdrNaoPagou").hidden = !on || !pdrVoltou;
+  $("pdrBairroTxt").textContent = pdrFora() ? "A loja confirma se entrega no seu endereço e qual é a taxa." : "O bairro vem do seu CEP. Confira antes de pagar.";
+  s.textContent = on ? "Pagar agora" : pdrFora() ? "Combinar pelo WhatsApp" : "Enviar e pagar pelo WhatsApp";
+  s.target = on ? "_self" : "_blank";
+}
+if (PDR_LIGADO) {
+  $("pdrOpcoes").hidden = false; $("pdrFixo").hidden = true;
+  $("pdrCepBox").hidden = false;
+  $("pdrCep").addEventListener("input", () => { const d = pdrDigitos().slice(0, 8); $("pdrCep").value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; pdrBuscarCep(); });
+  $("pdrTel").addEventListener("input", () => { $("pdrTel").value = pdrFoneBonito(pdrFone().slice(0, 11)); $("err").style.display = "none"; });
+  selB.addEventListener("change", pdrBairro);
+  ["nome", "end", "quando"].forEach(k => $(k).addEventListener("input", () => { $("err").style.display = "none"; }));
+  $("pdrDeNovo").onclick = () => { pdrForaDoAr = false; pdrEscolha(); pdrPagar(); };
+  // Voltou sem pagar: antes de oferecer o WhatsApp, confere se o pagamento não caiu.
+  $("pdrNaoPagouBt").onclick = async () => {
+    const g = pdrLer(), b = $("pdrNaoPagouBt"); b.disabled = true; b.textContent = "Conferindo se já foi pago…";
+    let d = null; try { if (g) d = await pdrConsultar(g.id, g.token); } catch (e) {}
+    b.disabled = false; b.textContent = "Não conseguiu pagar? Envie pelo WhatsApp";
+    if (d && d.status == "paid") return location.reload();
+    pdrAviso("Pague pelo WhatsApp", "Envie o pedido e pague com o Pix que aparece em seguida. Se você já pagou pelo site, não pague de novo: espere a confirmação.");
+  };
+}
+addEventListener("pageshow", () => { pdrOcupado = false; if (cart.length && pdrLer()) pdrVoltou = true; pdrEscolha(); });
+async function pdrPagar() {
+  if (pdrOcupado || !cart.length) return;
+  const v = id => $(id).value.trim(), err = $("err"), erro = m => { err.textContent = m; err.style.display = "block"; };
+  if (v("bairro") != PDR_BTESTE) {
+    if (pdrDigitos().length != 8) { erro("Preencha o CEP para calcular a entrega."); $("pdrCep").focus(); return; }
+    if (pdrCep && ["inexistente", "fora"].includes(pdrCep.situacao)) { erro($("pdrCepMsg").textContent); $("pdrCep").focus(); return; }
+    if (!/\d|\bs\/?n\b/i.test(v("end"))) { erro("Coloque também o número da casa no endereço (ou s/n)."); $("end").focus(); return; }
+  }
+  if (!/^[1-9]\d9\d{8}$/.test(pdrFone())) { erro("Coloque o seu celular com DDD. É nele que chega o código do pagamento."); $("pdrTel").focus(); return; }
+  const t = cart.reduce((a, l) => a + linha(l), 0), F = freteDe(v("bairro"), t);
+  const pedido = {nome: v("nome"), end: v("end"), bairro: v("bairro"), cep: pdrDigitos(), tel: pdrFone(), quando: v("quando"), obs: v("obs"),
+    totalVisto: Math.round((t + (F.cobrado || 0)) * 100), items: cart.map(l => ({id: l.id, q: l.q, ch: l.ch, obs: l.obs}))};
+  const conteudo = JSON.stringify(pedido);
+  // O mesmo pedido repetido usa a mesma cobrança: ninguém paga duas vezes por um toque a mais.
+  if (!pdrTentativa || pdrTentativa.conteudo != conteudo) pdrTentativa = {conteudo, chave: crypto.randomUUID()};
+  pdrOcupado = true; $("send").textContent = "Abrindo o pagamento…";
+  try {
+    const r = await fetch(PDR_API + "/orders", {method: "POST", signal: AbortSignal.timeout ? AbortSignal.timeout(40000) : undefined, headers: {"Content-Type": "application/json"}, body: JSON.stringify({...pedido, tentativa: pdrTentativa.chave})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { if (d.novaTentativa) pdrTentativa = null; if (r.status >= 500) { pdrCaiu(); return; } throw new Error(d.error || "Não foi possível abrir o pagamento. Tente de novo."); }
+    pdrGuardar({em: Date.now(), id: d.orderId, token: d.statusToken, chave: pdrTentativa.chave, pedido, cart: copia(cart)});
+    location.assign(d.checkoutUrl);
+  } catch (e) {
+    const rede = e instanceof TypeError || e.name == "TimeoutError";
+    if (rede && navigator.onLine !== false) return pdrCaiu();
+    pdrOcupado = false; pdrEscolha(); erro(rede ? "Sem conexão. Confira a internet e tente de novo." : e.message);
+  }
+}
+function pdrDevolverSacola(s, mesma) {
+  if (!s || cart.length || ADMIN) return;
+  pdrVoltou = true;
+  if (mesma) pdrTentativa = {conteudo: JSON.stringify(s.pedido), chave: s.chave};
+  s.cart.forEach(l => { const a = achar(l.id); if (a && !a.it.oculto) cart.push(l); });
+  ["nome", "end", "bairro", "quando", "obs"].forEach(k => { if (!$(k).value) $(k).value = s.pedido[k] || ""; });
+  if (s.pedido.tel && !$("pdrTel").value) $("pdrTel").value = pdrFoneBonito(s.pedido.tel);
+  if (s.pedido.cep && !$("pdrCep").value) { $("pdrCep").value = s.pedido.cep.slice(0, 5) + "-" + s.pedido.cep.slice(5); pdrBuscarCep(true); }
+  render(); pdrEscolha();
+}
+// Bairro fora da lista: a mensagem vai sem código Pix, porque o total ainda não existe.
+function pdrCombinar() {
+  const v = id => $(id).value.trim(); let t = 0;
+  const ls = cart.map(l => { t += linha(l); return `• ${l.q}x ${l.nome} — ${brl(linha(l))}` + chText(l).map(x => `\n   ↳ ${x}`).join("") + (l.obs ? `\n   ↳ Obs.: ${l.obs}` : ""); });
+  const m = `Olá, Potinhos da Reh! 🍓 Quero fazer um pedido, mas meu bairro não está na lista do site:\n\n${ls.join("\n")}\n\nItens: ${brl(t)}\nEntrega: a combinar\n\n👤 Nome: ${v("nome")}\n📍 Endereço: ${v("end")}${pdrDigitos() ? " (CEP " + $("pdrCep").value + ")" : ""}${v("quando") ? "\n📅 Para: " + v("quando") : ""}${v("obs") ? "\n📝 Obs.: " + v("obs") : ""}\n\nQual fica a taxa de entrega?`;
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(m)}`;
+}
+function pdrMensagem(d, s) {
+  const ls = d.lines.map(l => `• ${l.quantity}x ${l.name} — ${pdrReais(l.totalCents)}` + l.extras.map(x => `\n   ↳ ${x}`).join("") + (l.obs ? `\n   ↳ Obs.: ${l.obs}` : ""));
+  let m = `${PDR_TESTE ? "[TESTE - ignorar] " : ""}Olá, Potinhos da Reh! 🍓 Meu pedido já está PAGO pelo site (Pedido nº ${d.numero}):\n\n${ls.join("\n")}\n\nItens: ${pdrReais(d.subtotalCents)}\nEntrega (${d.bairro}): ${d.deliveryCents ? pdrReais(d.deliveryCents) : "GRÁTIS"}\n*Total pago: ${pdrReais(d.amountCents)}*`;
+  if (s) { const p = s.pedido; m += `\n\n👤 Nome: ${p.nome}\n📱 Celular: ${pdrFoneBonito(p.tel || "")}\n📍 Endereço: ${p.end} — ${p.bairro}${p.cep ? " (CEP " + p.cep + ")" : ""}${d.conferir ? "\n⚠️ Bairro informado pelo cliente: conferir a taxa." : ""}${p.quando ? "\n📅 Para: " + p.quando : ""}${p.obs ? "\n📝 Obs.: " + p.obs : ""}`; }
+  return m + `\n💳 Pagamento: ${d.metodo == "pix" ? "Pix" : "Cartão"} online (InfinitePay)`;
+}
+const pdrConsultar = async (id, t, cod = "") => { const r = await fetch(`${PDR_API}/orders/${encodeURIComponent(id)}/status?token=${encodeURIComponent(t)}${cod}`, {cache: "no-store"}); if (!r.ok) throw 0; return r.json(); };
+async function pdrInicio() {
+  if (!PDR_LIGADO || location.hash == "#admin" || location.hash == "#pagamentos") return;
+  while (!LOJA) await new Promise(r => setTimeout(r, 100));
+  const q = new URLSearchParams(location.search.slice(1).replace(/\?/g, "&")), volta = q.get("pagamento") == "retorno";
+  const g = pdrLer(), id = volta ? q.get("pedido") : g?.id, t = volta ? q.get("t") : g?.token;
+  if (volta) history.replaceState({}, "", location.pathname);
+  if (!id || !t) return;
+  const tr = q.get("transaction_nsu"), sl = q.get("slug"), cod = volta && tr && sl ? `&transacao=${encodeURIComponent(tr)}&slug=${encodeURIComponent(sl)}` : "";
+  const s = g && g.id == id ? g : null, b = document.createElement("div");
+  b.className = "sheet ok"; b.style.zIndex = 60; b.id = "pdrRetorno";
+  b.innerHTML = `<div class="panel" style="text-align:center;padding:28px 20px" role="status"><div id="pdrIc" style="font-size:3rem">⏳</div><h2 id="pdrT" style="margin:6px 0"></h2><p id="pdrP" style="color:var(--muted)"></p><a class="send" id="pdrZap" target="_blank" rel="noopener" hidden>Enviar pedido pelo WhatsApp</a><button class="ed full" id="pdrFechar" style="margin-top:12px">Voltar para a loja</button></div>`;
+  document.body.append(b);
+  const tela = (i, tt, p) => { pdrIcone(i); $("pdrT").textContent = tt; $("pdrP").textContent = p; b.classList.add("open"); };
+  let fim = false; $("pdrFechar").onclick = () => { fim = true; b.remove(); if (pdrLer()) pdrDevolverSacola(s, true); };
+  if (volta) tela("⏳", "Conferindo o pagamento…", "Leva só alguns segundos.");
+  for (let i = 0; i < 100 && !fim; i++) {
+    let d = null; try { d = await pdrConsultar(id, t, cod); } catch (e) {}
+    if (fim) return;
+    if (d && d.status == "paid") {
+      tela("✅", "Pagamento confirmado!", `Pedido nº ${d.numero}, ${pdrReais(d.amountCents)}. Agora toque no botão para a loja combinar a entrega com você.`);
+      $("pdrZap").href = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(pdrMensagem(d, s))}`;
+      $("pdrZap").style.display = ""; $("pdrZap").hidden = false; pdrGuardar(null); return;
+    }
+    if (!volta) { b.remove(); if (d && d.status == "pending" || d && d.status == "rejected") pdrDevolverSacola(s, d.status == "pending"); else if (d) pdrGuardar(null); return; }
+    if (d && ["rejected", "cancelled", "creation_failed"].includes(d.status)) {
+      tela("🙁", "O pagamento não foi concluído", "Sua sacola continua aqui: tente de novo com outro cartão ou com Pix.");
+      pdrGuardar(null); pdrDevolverSacola(s); return;
+    }
+    if (d) tela("⏳", "Aguardando o pagamento", "Se você escolheu Pix, pague no app do banco: esta tela muda sozinha. Se já pagou, não pague de novo.");
+    else tela("📶", "Não consegui consultar agora", "Se você já pagou, não pague de novo. Vou continuar tentando.");
+    await new Promise(r => setTimeout(r, i < 20 ? 3000 : 8000));
+  }
+}
+// ---------- painel: pedidos pagos online ----------
+const PDR_ST = {paid: ["PAGO", "#17693a"], pending: ["AGUARDANDO", "#8a5a00"], rejected: ["RECUSADO", "#b3261e"], cancelled: ["CANCELADO", "#6b6b6b"]};
+async function pdrPainel(todos = false, pagina = 0) {
+  let senha = ""; try { senha = localStorage.getItem("pdr_senha") || ""; } catch (e) {}
+  const pedir = aviso => {
+    abrirEd(`<h2 style="margin-top:0">Pedidos pagos online</h2><p style="color:var(--muted)">Digite a senha dos pagamentos. Ela fica guardada neste celular.</p><label for="pdrSenha">Senha dos pagamentos</label><input id="pdrSenha" type="password" autocomplete="off"><p class="msg">${esc(aviso)}</p><button class="send bt" id="pdrEntrar">Entrar</button>`);
+    $("pdrEntrar").onclick = () => { const s = $("pdrSenha").value.trim(); if (!s) return; try { localStorage.setItem("pdr_senha", s); } catch (e) {} pdrPainel(todos); };
+  };
+  if (!senha) return pedir("");
+  abrirEd(`<h2 style="margin-top:0">Pedidos pagos online</h2><p class="msg">Carregando…</p>`);
+  let d;
+  try {
+    const r = await fetch(`${PDR_API}/admin/orders?pagina=${pagina}${todos ? "&todos=1" : ""}`, {headers: {Authorization: "Bearer " + senha}, cache: "no-store"});
+    if (r.status == 401) { try { localStorage.removeItem("pdr_senha"); } catch (e) {} return pedir("❌ Essa senha não funcionou."); }
+    if (!r.ok) throw 0; d = await r.json();
+  } catch (e) { edP.querySelector(".msg").textContent = "❌ Não consegui carregar. Confira a internet."; return; }
+  const hora = x => new Date(x).toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+  abrirEd(`<h2 style="margin-top:0">Pedidos pagos online</h2>
+   <div style="display:flex;gap:8px;margin-bottom:12px"><button class="ed" id="pdrAt">🔄 Atualizar</button><button class="ed" id="pdrTd">${todos ? "Ver só os pagos" : "Ver todos"}</button></div>
+   ${d.pedidos.map(p => { const [n, c] = PDR_ST[p.status] || [p.status, "#6b6b6b"]; return `<div class="pdrPed" style="background:#fff;border:1.5px solid #e2d3c0;border-radius:12px;padding:12px;margin-bottom:10px">
+     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>nº ${p.numero} · ${pdrReais(p.amountCents)}</b><b style="color:#fff;background:${c};border-radius:6px;padding:2px 8px;font-size:.8rem">${esc(n)}</b></div>
+     <small style="display:block;color:var(--muted);margin:4px 0 8px">${hora(p.pago || p.criado)}${p.metodo ? " · " + (p.metodo == "pix" ? "Pix" : "Cartão") : ""} · entrega ${p.deliveryCents ? pdrReais(p.deliveryCents) : "grátis"}</small>
+     ${p.nome ? `<div>👤 ${esc(p.nome)}${p.tel ? ` · <a href="https://wa.me/55${esc(p.tel)}" target="_blank" rel="noopener" style="color:#17693a;font-weight:700">📱 ${esc(pdrFoneBonito(p.tel))}</a>` : ""}<br>📍 ${esc(p.end)} — ${esc(p.bairro)}${p.cep ? " · CEP " + esc(p.cep) : ""}</div>` : `<div>📍 ${esc(p.bairro)}</div>`}
+     ${p.conferir ? `<div style="background:#fff1cc;border-radius:8px;padding:6px 8px;margin:6px 0"><b>⚠️ Confira o bairro.</b> O CEP não confirmou, foi o cliente que escolheu.</div>` : ""}
+     ${p.quando ? `<div>📅 ${esc(p.quando)}</div>` : ""}${p.obs ? `<div>📝 ${esc(p.obs)}</div>` : ""}
+     <div style="margin-top:8px">${p.lines.map(l => `<b>${l.quantity}× ${esc(l.name)}</b>${l.extras.map(x => `<small style="display:block;color:var(--muted)">${esc(x)}</small>`).join("")}${l.obs ? `<small style="display:block">Obs.: ${esc(l.obs)}</small>` : ""}`).join("<br>")}</div></div>`; }).join("") || `<p style="color:var(--muted)">Nenhum pedido ainda.</p>`}
+   <div style="display:flex;gap:8px">${pagina ? `<button class="ed" id="pdrAnt">← Mais novos</button>` : ""}${d.mais ? `<button class="ed" id="pdrProx">Mais antigos →</button>` : ""}</div>`);
+  $("pdrAt").onclick = () => pdrPainel(todos, pagina); $("pdrTd").onclick = () => pdrPainel(!todos);
+  if ($("pdrAnt")) $("pdrAnt").onclick = () => pdrPainel(todos, pagina - 1);
+  if ($("pdrProx")) $("pdrProx").onclick = () => pdrPainel(todos, pagina + 1);
+}
+// ---------- pedidos pagos entram sozinhos no controle "Pedidos" ----------
+let pdrJuntarMsg = "";
+const pdrTaxa = () => { let x = NaN; try { x = parseFloat(localStorage.getItem("pdr_taxa")); } catch (e) {} return x >= 0 && x < 30 ? x : 4.2; };
+async function pdrJuntar() {
+  pdrJuntarMsg = ""; if (!PDR_LIGADO) return;
+  let senha = ""; try { senha = localStorage.getItem("pdr_senha") || ""; } catch (e) {}
+  if (!senha) { pdrJuntarMsg = "senha"; return; }
+  try {
+    const pagos = [];
+    for (let pg = 0; pg < 20; pg++) {
+      const r = await fetch(`${PDR_API}/admin/orders?pagina=${pg}`, {headers: {Authorization: "Bearer " + senha}, cache: "no-store"});
+      if (r.status == 401) { pdrJuntarMsg = "senha"; return; }
+      if (!r.ok) throw 0; const d = await r.json(); pagos.push(...d.pedidos);
+      if (!d.mais || d.pedidos.every(p => PEDIDOS.some(x => x.on == p.id))) break;
+    }
+    for (let vez = 0; vez < 2; vez++) {
+      const antes = JSON.stringify(PEDIDOS); let n = 0;
+      pagos.forEach(p => {
+        if (PEDIDOS.some(x => x.on == p.id)) return;
+        const pix = p.metodo == "pix", taxa = pix ? 0 : Math.round(p.amountCents * pdrTaxa() / 100) / 100, igual = PEDIDOS.find(x => !x.on && x.cod == String(p.numero));
+        n++;
+        if (igual) { igual.on = p.id; igual.pag = pix ? "Pix online" : "Cartão online"; igual.taxa = taxa; return; } // já tinha sido colado à mão
+        PEDIDOS.push({id: uid(), on: p.id, cod: String(p.numero), data: new Date(p.pago - 3 * 36e5).toISOString().slice(0, 10) + "T12:00", itens: p.subtotalCents / 100,
+          freteCliente: p.deliveryCents / 100, motoboy: FRETE[p.bairro] || 0, bairro: p.bairro, pag: pix ? "Pix online" : "Cartão online", taxa});
+      });
+      if (!n) return;
+      try { await salvarPedidos(); pdrJuntarMsg = `✅ ${n} pedido(s) pago(s) pelo site ${n == 1 ? "entrou" : "entraram"} no controle.`; return; }
+      catch (e) { if (e.message != "conflito") { PEDIDOS = JSON.parse(antes); throw e; } }
+    }
+    throw 0;
+  } catch (e) { pdrJuntarMsg = "⚠️ Não consegui buscar os pedidos pagos agora. Abra de novo em instantes."; }
+}
+const pdrAvisoPedidos = () => !PDR_LIGADO ? "" : pdrJuntarMsg == "senha" ? `<button class="ed full" id="pdrLigar" style="margin-bottom:10px">🔗 Trazer os pedidos pagos pelo site</button>` : pdrJuntarMsg ? `<p class="msg">${esc(pdrJuntarMsg)}</p>` : "";
+function pdrLigarPedidos(mes) {
+  if ($("pdrLigar")) $("pdrLigar").onclick = () => pdrPainel();
+  if ($("pdrTx")) $("pdrTx").onchange = e => { const x = parseFloat(e.target.value.replace(",", ".")); if (x >= 0 && x < 30) try { localStorage.setItem("pdr_taxa", x); } catch (z) {} e.target.value = String(pdrTaxa()).replace(".", ","); };
+  edP.querySelectorAll("[data-pmoto]").forEach(b => b.onclick = async () => {
+    const p = PEDIDOS.find(x => x.id == b.dataset.pmoto), r = prompt("Quanto foi pago ao motoboy neste pedido?", p.motoboy.toFixed(2).replace(".", ",")); if (r == null || !/\d/.test(r)) return;
+    const antes = p.motoboy; p.motoboy = lerPreco(r);
+    try { await salvarPedidos(); } catch (e) { p.motoboy = antes; alert("Não consegui salvar. Tente de novo."); } desenharPedidos(mes);
+  });
+}
+if (PDR_LIGADO) {
+  // Na loja de teste nada é gravado no site verdadeiro, mesmo entrando no painel com a senha real.
+  if (PDR_TESTE) { const original = window.fetch; window.fetch = (u, o) => String(u?.url || u).startsWith("https://api.github.com") && (o?.method || "GET") != "GET" ? Promise.resolve(new Response('{"content":{"sha":"teste"}}', {status: 200})) : original(u, o); }
+  const b = document.createElement("button"); b.id = "abPagos"; b.textContent = "Pagos online"; b.onclick = () => pdrPainel(); $("abPedidos").before(b);
+  const abrir = () => { if (location.hash == "#pagamentos") pdrPainel(); };
+  addEventListener("hashchange", abrir); setTimeout(abrir, 0); setTimeout(pdrInicio, 0);
+  if (PDR_TESTE) document.body.insertAdjacentHTML("afterbegin", `<div style="background:#b3261e;color:#fff;text-align:center;padding:8px;font-weight:700">LOJA DE TESTE, mas o pagamento é DE VERDADE. Use só o Produto de teste (R$ 1,00)</div>`);
+  if (PDR_TESTE) { FRETE["Teste (sem entrega)"] = 0; selB.insertAdjacentHTML("afterbegin", '<option value="Teste (sem entrega)">Teste (sem entrega) · R$ 0,00</option>'); selB.value = PDR_BTESTE; }
+}
+// ===== FIM: pagamento online =====
+
 $("send").onclick = e => {
   const v = id => $(id).value.trim(), err = $("err");
   if (!v("nome") || !v("end") || !v("bairro")) { e.preventDefault(); err.textContent = "Preencha seu nome, endereço e bairro, por favor 🙂"; err.style.display = "block"; return; }
   if (LOJA.fechada && !v("quando")) { e.preventDefault(); err.textContent = "Estamos fechados agora 🙁 Preencha \"Para quando\" para agendar o seu pedido."; err.style.display = "block"; $("quando").focus(); return; }
   err.textContent = "Preencha seu nome, endereço e bairro, por favor 🙂";
   err.style.display = "none";
+  if (pdrOnline()) { e.preventDefault(); pdrPagar(); return; }
+  if (pdrFora()) { e.currentTarget.href = pdrCombinar(); return; }
   let t = 0; const ls = cart.map(l => { t += linha(l); return `• ${l.q}x ${l.nome} — ${brl(linha(l))}` + chText(l).map(x => `\n   ↳ ${x}`).join("") + (l.obs ? `\n   ↳ Obs.: ${l.obs}` : ""); });
   const pg = document.querySelector("input[name=pg]:checked").value, bb = v("bairro"), FF = freteDe(bb, t), fr = FF.cobrado;
   const cod = String(Math.floor(1000 + Math.random() * 9000));
@@ -576,7 +1029,7 @@ $("okCopiar").onclick = async () => { const b = $("okCopiar");
 
 addEventListener("scroll", () => {
   const heads = [...document.querySelectorAll("main h2")]; let c = heads[0]; if (!c) return;
-  heads.forEach(h => { if (h.getBoundingClientRect().top < 120) c = h; });
+  heads.forEach(h => { if (h.getBoundingClientRect().top < 190) c = h; });
   nav.querySelectorAll("a").forEach(a => { const on = a.hash == "#" + c.id; a.classList.toggle("on", on); if (on) nav.scrollLeft = a.offsetLeft - 16; });
 }, {passive: true});
 
@@ -777,7 +1230,7 @@ let PEDIDOS = null, PED_SHA = null;
 const IFOOD_SOBRA = 0.58;   // no último mês, de cada R$ 100 vendidos no iFood sobraram R$ 58
 const mesDe = d => d.slice(0, 7);
 const nomeMes = m => { const [y, mm] = m.split("-"); return ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+mm - 1] + "/" + y; };
-const recebido = p => p.itens + p.freteCliente - p.motoboy;
+const recebido = p => p.itens + p.freteCliente - p.motoboy - (p.taxa || 0);
 async function carregarPedidos() {
   const r = await fetch(API("pedidos.json") + "?t=" + Date.now(), {headers: H(), cache: "no-store"});
   if (r.status == 404) { PEDIDOS = []; PED_SHA = null; return; }
@@ -803,22 +1256,23 @@ function lerMensagem(t) {
 }
 async function abrirPedidos() {
   abrirEd(`<h2 style="margin-top:0">Pedidos do site</h2><p class="msg">Carregando…</p>`);
-  try { if (!PEDIDOS) await carregarPedidos(); } catch (e) { edP.querySelector(".msg").textContent = "❌ Não consegui carregar. Confira a internet."; return; }
+  try { if (!PEDIDOS) await carregarPedidos(); await pdrJuntar(); } catch (e) { edP.querySelector(".msg").textContent = "❌ Não consegui carregar. Confira a internet."; return; }
   desenharPedidos(mesDe(new Date().toISOString()));
 }
 function desenharPedidos(mes) {
   const meses = [...new Set([mesDe(new Date().toISOString()), ...PEDIDOS.map(p => mesDe(p.data))])].sort().reverse();
-  const doMes = PEDIDOS.filter(p => mesDe(p.data) == mes).sort((a, b) => b.data.localeCompare(a.data));
-  const tot = k => doMes.reduce((s, p) => s + (k == "rec" ? recebido(p) : p[k]), 0);
+  const doMes = PEDIDOS.filter(p => !p.apagado && mesDe(p.data) == mes).sort((a, b) => b.data.localeCompare(a.data));
+  const tot = k => doMes.reduce((s, p) => s + (k == "rec" ? recebido(p) : p[k] || 0), 0);
   const itens = tot("itens"), rec = tot("rec"), ifood = itens / 0.88 * IFOOD_SOBRA;
   abrirEd(`<h2 style="margin-top:0">Pedidos do site</h2>
    <select id="pdMes" style="margin-bottom:10px">${meses.map(m => `<option value="${m}" ${m == mes ? "selected" : ""}>${nomeMes(m)}</option>`).join("")}</select>
-   <div class="kpis"><div><small>Pedidos</small><b>${doMes.length}</b></div><div><small>Vendido em produtos</small><b>${brl(itens)}</b></div>
+   ${pdrAvisoPedidos()}<div class="kpis"><div><small>Pedidos</small><b>${doMes.length}</b></div><div><small>Vendido em produtos</small><b>${brl(itens)}</b></div>
    <div><small>Frete pago pelos clientes</small><b>${brl(tot("freteCliente"))}</b></div><div><small>Pago aos motoboys</small><b>− ${brl(tot("motoboy"))}</b></div>
-   <div class="big"><small>Você recebeu</small><b>${brl(rec)}</b></div>
+   ${tot("taxa") ? `<div class="big"><small>Taxa do cartão (estimada)</small><b>− ${brl(tot("taxa"))}</b></div>` : ""}<div class="big"><small>Você recebeu</small><b>${brl(rec)}</b></div>
    <div class="big verde"><small>A mais do que no iFood (estimado)</small><b>${doMes.length ? "+ " + brl(rec - ifood) : brl(0)}</b></div></div>
    <p style="color:var(--muted);font-size:.78rem">Estimativa: os mesmos pedidos no iFood custariam uns 12% a mais, e no iFood sobram R$ 58 de cada R$ 100.</p>
-   <h3 class="ph3">Registrar pedido</h3>
+   <label for="pdrTx" style="font-size:.85rem">Taxa do cartão no app da InfinitePay (%)</label><input id="pdrTx" inputmode="decimal" value="${String(pdrTaxa()).replace(".", ",")}">
+   <h3 class="ph3">Registrar pedido do WhatsApp</h3>
    <p style="color:var(--muted);font-size:.85rem">No WhatsApp, segure a mensagem do pedido → Copiar. Cole aqui e toque em <b>Ler pedido</b>.</p>
    <textarea id="pdTxt" placeholder="Cole aqui a mensagem do pedido"></textarea>
    <button class="ed full" id="pdLer">Ler pedido</button>
@@ -828,7 +1282,8 @@ function desenharPedidos(mes) {
    <input type="hidden" id="pdCod"><p id="pdMsg" class="msg"></p>
    <button class="send bt" id="pdAdd">Registrar pedido</button>
    <h3 class="ph3">Pedidos de ${nomeMes(mes)}</h3>
-   ${doMes.map(p => `<div class="pdl"><div><b>${p.data.slice(8, 10)}/${p.data.slice(5, 7)}${p.cod ? " · nº " + esc(p.cod) : ""}</b><small>${esc(p.bairro || "sem bairro")} · ${esc(p.pag || "")}</small></div><span><b>${brl(recebido(p))}</b><small>produtos ${brl(p.itens)}</small></span><button class="ed sm dang" data-pdel="${p.id}" aria-label="Apagar">×</button></div>`).join("") || `<p style="color:var(--muted)">Nenhum pedido registrado neste mês.</p>`}`);
+   ${doMes.map(p => `<div class="pdl"><div><b>${p.data.slice(8, 10)}/${p.data.slice(5, 7)}${p.cod ? " · nº " + esc(p.cod) : ""}</b><small>${esc(p.bairro || "sem bairro")} · ${esc(p.pag || "")}</small></div><span><b>${brl(recebido(p))}</b><small>produtos ${brl(p.itens)}</small></span>${p.on ? `<button class="ed sm" data-pmoto="${p.id}" aria-label="Corrigir o valor do motoboy">🛵 ${brl(p.motoboy)}</button>` : ""}<button class="ed sm dang" data-pdel="${p.id}" aria-label="Apagar">×</button></div>`).join("") || `<p style="color:var(--muted)">Nenhum pedido registrado neste mês.</p>`}`);
+  pdrLigarPedidos(mes);
   $("pdMes").onchange = e => desenharPedidos(e.target.value);
   $("pdB").onchange = e => { if (FRETE[e.target.value] != null) $("pdMo").value = FRETE[e.target.value].toFixed(2).replace(".", ","); };
   $("pdLer").onclick = () => { const r = lerMensagem($("pdTxt").value);
@@ -850,7 +1305,7 @@ function desenharPedidos(mes) {
   };
   edP.querySelectorAll("[data-pdel]").forEach(b => b.onclick = async () => {
     if (!confirmar("Apagar este pedido do controle?")) return;
-    const antes = PEDIDOS; PEDIDOS = PEDIDOS.filter(x => x.id != b.dataset.pdel);
+    const antes = PEDIDOS; PEDIDOS = PEDIDOS.map(x => x.id != b.dataset.pdel ? x : x.on ? {id: x.id, on: x.on, data: x.data, apagado: 1} : null).filter(Boolean);
     try { await salvarPedidos(); desenharPedidos(mes); } catch (e) { PEDIDOS = antes; alertar("Não consegui apagar."); }
   });
 }
